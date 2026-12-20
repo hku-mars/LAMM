@@ -1,0 +1,18 @@
+<!-- Headless copy of M-detector/launch/load_cloud_rgb.launch (bidirectional M-detector, same parameters,
+     no rviz, data paths as args; node required so roslaunch exits). -->
+<launch>
+    <arg name="load_dir" default="/data/M-Detector/"/>
+    <node pkg="m_detector" type="load_cloud_rgb" name="load_cloud_rgb" output="screen" required="true"/>
+    <param name="icp_threshold" value="0.55"/>
+    <param name="is_rgb" type="bool" value="false"/>
+    <param name="data_num" type="int" value="1"/>
+    <param name="m_num" type="int" value="2"/>
+    <param name="calc_gt_enable" type="bool" value="false"/>
+    <param name="data_name" type="string" value="1"/>
+    <param name="setting_path" type="string" value="$(find m_detector)/config/config_multi_mapping.yaml"/>
+    <rosparam command="load" file="$(find m_detector)/config/load_config_avia.yaml"/>
+    <param name="load_dir" type="string" value="$(arg load_dir)"/>
+    <param name="dyn_obj/save_file" type="string" value="$(arg load_dir)once_save/"/>
+    <param name="dir_back" type="string" value="$(arg load_dir)once_save/"/>
+    <param name="steady_save" type="string" value="$(arg load_dir)twice_save/"/>
+</launch>

@@ -1,0 +1,23 @@
+<!-- Headless copy of btc_test-master/launch/rgb_multi_mapping.launch (same parameters, no rviz,
+     root_dir/setting_path/data_num/frame_num_threshold as args; node required so roslaunch exits). -->
+<launch>
+    <arg name="root_dir" default="/data/"/>
+    <arg name="setting_path" default="$(find btc_loop)/config/config_velo_kitti_fine.yaml"/>
+    <arg name="data_num" default="3"/>
+    <arg name="frame_num_threshold" default="50"/>
+    <node pkg="btc_loop" type="rgb_multi_mapping" name="rgb_multi_mapping" output="screen" required="true"/>
+    <param name="icp_threshold" value="0.3"/>
+    <param name="dist_threshold" type="double" value="1.5"/>
+    <param name="mean_threshold" type="double" value="15.0"/>
+    <param name="dist_threshold_multi" type="double" value="15.0"/>
+    <param name="loopNoiseScore" type="double" value="0.1"/>
+    <param name="odomNoiseScore" type="double" value="1e-6"/>
+    <param name="if_debug" type="bool" value="false"/>
+    <param name="frame_num_threshold" type="int" value="$(arg frame_num_threshold)"/>
+    <param name="data_num" type="int" value="$(arg data_num)"/>
+    <param name="if_self" type="bool" value="true"/>
+    <param name="calc_gt_enable" type="bool" value="false"/>
+    <param name="data_name" type="string" value="1"/>
+    <param name="setting_path" type="string" value="$(arg setting_path)"/>
+    <param name="root_dir" type="string" value="$(arg root_dir)"/>
+</launch>
